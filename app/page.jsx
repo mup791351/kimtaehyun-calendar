@@ -225,6 +225,7 @@ export default function App() {
       ? el.scrollTop + el.clientHeight < el.scrollHeight - 3
       : el.scrollTop > 3);
     const wheel = (e) => {
+  if (root.querySelector('[data-event-modal="true"]')) return;
       if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       const now = Date.now();
       const direction = Math.sign(e.deltaY);
@@ -241,12 +242,20 @@ export default function App() {
       }
     };
     const touchStart = (e) => {
+  if (root.querySelector('[data-event-modal="true"]')) {
+    start = null;
+    return;
+  }
       if (e.touches.length !== 1) { start = null; return; }
       const el = panel();
       start = { x: e.touches[0].clientX, y: e.touches[0].clientY,
         down: canScroll(el, 1), up: canScroll(el, -1) };
     };
     const touchEnd = (e) => {
+  if (root.querySelector('[data-event-modal="true"]')) {
+    start = null;
+    return;
+  }
       if (!start) return;
       const dy = start.y - e.changedTouches[0].clientY;
       const dx = start.x - e.changedTouches[0].clientX;

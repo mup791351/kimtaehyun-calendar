@@ -53,7 +53,10 @@ function EventModal({ isOpen, onClose, dayString, events }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/60 backdrop-blur-sm">
+    <div
+  data-event-modal="true"
+  className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/60 backdrop-blur-sm"
+>
       <div className="bg-white dark:bg-neutral-900 rounded-3xl p-5 max-w-sm w-full shadow-2xl border border-neutral-100 dark:border-neutral-800 relative">
         <button
           onClick={onClose}
@@ -70,7 +73,7 @@ function EventModal({ isOpen, onClose, dayString, events }) {
         </p>
 
         {events && events.length > 0 ? (
-          <div className="space-y-3 max-h-[50vh] overflow-y-auto pr-1">
+          <div className="space-y-3 max-h-[50vh] overflow-y-auto overscroll-contain touch-pan-y pr-1">
             {events.map((evt) => {
               const cat = CATEGORY_COLORS[evt.category] || CATEGORY_COLORS.etc;
               const venueInfo = evt.venueKey ? VENUES[evt.venueKey] : null;
