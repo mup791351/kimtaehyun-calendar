@@ -558,6 +558,7 @@ const handleBackup = async () => {
                     >
                       <option value="seoul">서울코미디클럽</option>
                       <option value="meta">메타코미디클럽 홍대</option>
+                      <option value="chamber">메타코미디클럽 챔버</option>
                       <option value="samgak">삼각지대</option>
                       <option value="custom">직접 입력</option>
                       <option value="none">온라인 / 기타</option>
