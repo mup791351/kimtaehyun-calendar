@@ -165,13 +165,17 @@ function EventModal({ isOpen, onClose, dayString, events }) {
   );
 }
 
-export default function Calendar({ events, activeCategory, onCategoryChange, currentDate, setCurrentDate }) {
+export default function Calendar({ events, allEvents, activeCategory, onCategoryChange, currentDate, setCurrentDate }) {
   const [selectedDayNum, setSelectedDayNum] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
 
   const year = currentDate.year;
   const month = currentDate.month;
+  const hasMonthlyEvents = allEvents.some((evt) => {
+  const [eYear, eMonth] = evt.date.split("-").map(Number);
+  return eYear === year && eMonth === month + 1;
+});
 
   const firstDay = new Date(year, month, 1).getDay();
   const startOffset = firstDay === 0 ? 6 : firstDay - 1;
@@ -375,7 +379,7 @@ export default function Calendar({ events, activeCategory, onCategoryChange, cur
         </div>
 
         
-{Object.keys(eventsByDay).length === 0 && (
+{!hasMonthlyEvents && (
   <div className="mt-3 rounded-xl border border-[var(--site-border)] bg-[var(--site-card)] p-3">
     <div className="flex items-start gap-3">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-neutral-100 dark:bg-neutral-800 text-lg">

@@ -488,6 +488,7 @@ return (
 
             <Calendar
               events={filteredEvents}
+              allEvents={sortedEvents}
               activeCategory={activeCategory}
               onCategoryChange={setActiveCategory}
               currentDate={currentDate}
