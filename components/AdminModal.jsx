@@ -424,13 +424,7 @@ const handleBackup = async () => {
                       스탠드업어셈블 SE
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={() => applyPreset("meta_openmic")}
-                      className="py-2 rounded-xl bg-orange-500 text-white text-[11px] font-bold"
-                    >
-                      오픈마이크
-                    </button>
+
 
                     <button
                       type="button"
@@ -440,6 +434,29 @@ const handleBackup = async () => {
                       크라우드워크어셈블
                     </button>
                   </div>
+
+                  {/* 메타코미디클럽 챔버 */}
+<p className="text-[11px] font-black text-neutral-700 dark:text-neutral-200 mb-2 mt-4">
+  메타코미디클럽 챔버
+</p>
+
+<div className="grid grid-cols-2 gap-2">
+  <button
+    type="button"
+    onClick={() => applyPreset("chamber_openmic")}
+    className="py-2 rounded-xl bg-pink-600 text-white text-[11px] font-bold"
+  >
+    오픈마이크
+  </button>
+
+  <button
+    type="button"
+    onClick={() => applyPreset("chamber_standup")}
+    className="py-2 rounded-xl bg-pink-600 text-white text-[11px] font-bold"
+  >
+    스탠드업 세션
+  </button>
+</div>
 
                   {/* 삼각지대 */}
                   <p className="text-[11px] font-black text-neutral-700 dark:text-neutral-200 mb-2 mt-4">
@@ -527,6 +544,7 @@ const handleBackup = async () => {
                       <option value="seoul">서울코미디클럽</option>
                       <option value="meta">메타코미디클럽</option>
                       <option value="samgak">삼각지대</option>
+                      <option value="chamber">메타코미디클럽 챔버</option>
                       <option value="etc">기타</option>
                     </select>
                   </div>

@@ -21,6 +21,13 @@ const XMark = ({ className = "w-5 h-5" }) => (
   </svg>
 );
 
+function FilterIcon({ category }) {
+  if (category === "all") return <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>;
+  const cat = CATEGORY_COLORS[category];
+  if (!cat || category === "etc") return <span className="w-5 shrink-0 text-center">🎸</span>;
+  return <img src={cat.icon} alt="" className={`w-5 h-5 shrink-0 object-contain ${category === "meta" ? "invert dark:invert-0" : category === "chamber" ? "chamber-theme-logo scale-[1.3]" : ""}`} />;
+}
+
 function Legend({ catKey, cat, isActive, onClick }) {
   return (
     <button
@@ -40,7 +47,11 @@ function Legend({ catKey, cat, isActive, onClick }) {
           alt=""
           className={`w-5 h-5 shrink-0 object-contain ${catKey === "solo"
             ? "animate-pulse drop-shadow-[0_0_5px_rgba(250,204,21,0.9)]"
-            : catKey === "meta" ? "invert dark:invert-0" : ""
+            : catKey === "meta"
+  ? "invert dark:invert-0"
+  : catKey === "chamber"
+  ? "chamber-theme-logo scale-[1.3]"
+    : ""
             }`}
         />
       )}
@@ -157,6 +168,7 @@ function EventModal({ isOpen, onClose, dayString, events }) {
 export default function Calendar({ events, activeCategory, onCategoryChange, currentDate, setCurrentDate }) {
   const [selectedDayNum, setSelectedDayNum] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [filterOpen, setFilterOpen] = useState(false);
 
   const year = currentDate.year;
   const month = currentDate.month;
@@ -228,6 +240,9 @@ export default function Calendar({ events, activeCategory, onCategoryChange, cur
 
   return (
     <>
+      <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
+        <defs><filter id="chamber-light-ink" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="1 -1 0 0 0  0 0 0 0 0  0 -1 1 0 0  0 0 0 1 0" /></filter></defs>
+      </svg>
       <section className="w-full text-[var(--site-text)]">
         <h2 className="mb-5 text-2xl font-black tracking-tight">공연 일정</h2>
         <div className="flex items-center justify-between border-y border-[var(--site-border)] py-3 mb-2">
@@ -307,12 +322,13 @@ export default function Calendar({ events, activeCategory, onCategoryChange, cur
                     {uniqueDayEvents.map((evt, index) => {
 
                       const iconMap = {
-                        seoul: "/icons/seococl.png",
-                        meta: "/icons/metacocl.png",
-                        samgak: "/icons/samgakjidae.png",
-                        solo: "/icons/taehyun.png",
-                        etc: "🎸",
-                      };
+  seoul: "/icons/seococl.png",
+  meta: "/icons/metacocl.png",
+  chamber: "/icons/chamber.png",
+  samgak: "/icons/samgakjidae.png",
+  solo: "/icons/taehyun.png",
+  etc: "🎸",
+};
 
                       const icon = iconMap[evt.category] || "🎸";
 
@@ -336,7 +352,11 @@ export default function Calendar({ events, activeCategory, onCategoryChange, cur
         ? "scale-[1.15]"
         : evt.category === "samgak"
           ? "scale-[1]"
-          : ""
+          : evt.category === "chamber"
+  ? uniqueDayEvents.length === 1
+    ? "chamber-theme-logo scale-[0.95] lg:scale-[1.1]"
+    : "chamber-theme-logo scale-[1.4] lg:scale-[1.1]"
+  : ""
 }`}
                             />
                           ) : (
@@ -400,7 +420,25 @@ export default function Calendar({ events, activeCategory, onCategoryChange, cur
 
 
         <div className="mt-4 pt-3 border-t border-[var(--site-border)]">
-          <div className="flex flex-wrap gap-2 py-1 justify-start">
+          <div className="lg:hidden">
+            <button type="button" aria-expanded={filterOpen} aria-controls="mobile-category-options" onClick={() => setFilterOpen(v => !v)} className="flex w-full min-h-11 items-center gap-3 rounded-xl border border-[var(--site-border)] bg-[var(--site-card)] px-3 py-2 text-sm font-semibold">
+              <FilterIcon category={activeCategory} />
+              <span className="flex-1 text-left">{activeCategory === "all" ? "전체 공연 일정" : CATEGORY_COLORS[activeCategory]?.label}</span>
+              <span aria-hidden="true">{filterOpen ? "⌃" : "⌄"}</span>
+            </button>
+            {filterOpen && (
+              <div id="mobile-category-options" className="mt-2 max-h-52 overflow-y-auto overscroll-contain rounded-xl border border-[var(--site-border)] bg-[var(--site-card)] p-1">
+                {[["all", { label: "전체 공연 일정" }], ...Object.entries(CATEGORY_COLORS)].map(([key, cat]) => (
+                  <button key={key} type="button" aria-pressed={activeCategory === key} onClick={() => { onCategoryChange(key); setFilterOpen(false); }} className={`flex w-full min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-left text-xs font-semibold ${activeCategory === key ? "bg-neutral-200 dark:bg-neutral-800" : ""}`}>
+                    <FilterIcon category={key} />
+                    <span className="flex-1">{cat.label}</span>
+                    {activeCategory === key && <span className="text-red-500">✓</span>}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="hidden lg:flex flex-wrap gap-2 py-1 justify-start">
             <button
               onClick={() => onCategoryChange("all")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 ${activeCategory === "all"

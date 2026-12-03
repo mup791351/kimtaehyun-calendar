@@ -698,3 +698,11 @@ body:has(.fullpage-container) {
 .site-header {
   overscroll-behavior: none;
 }
+
+.chamber-theme-logo {
+  content: url("/icons/chamber-light.png");
+}
+
+.dark .chamber-theme-logo {
+  content: url("/icons/chamber.png");
+}

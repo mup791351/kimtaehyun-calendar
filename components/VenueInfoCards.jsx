@@ -3,6 +3,7 @@ import { VENUES } from "../lib/venues";
 const venues = [
   { key: "seoul", logo: "/icons/seococl.png", label: "서울코미디클럽", title: "서울코미디클럽 올스타즈", description: "서울 종로구 대학로8가길 64 김동진빌딩 지하1층" },
   { key: "meta", logo: "/icons/metacocl.png", label: "메타코미디클럽", title: "메타코미디클럽 홍대", description: "서울 마포구 와우산로 76-1 2층" },
+  { key: "chamber", logo: "/icons/chamber.png", label: "메타코미디클럽", title: "메타코미디클럽 챔버", description: "서울 마포구 와우산로 83 지하 2층"},
   { key: "samgak", logo: "/icons/samgakjidae.png", label: "삼각지대", title: "삼각지대 오픈마이크 & 쇼케이스", description: "서울 용산구 한강대로48길 17-6 펀타스틱 씨어터" },
   { key: "youtube", logo: "/icons/us.png", label: "미국식농담", title: "매주 목금 유튜브 업로드", description: "김태현, 이제규, 문성준의 대한민국 최고의 팟캐스트.", url: "https://www.youtube.com/@americanjoke0" },
 ];
@@ -11,6 +12,7 @@ const colors = {
   seoul: { label: "text-blue-700 dark:text-blue-400", button: "bg-linear-to-r from-blue-600 to-blue-800" },
   meta: { label: "text-orange-700 dark:text-orange-400", button: "bg-linear-to-r from-orange-600 to-orange-800" },
   samgak: { label: "text-emerald-700 dark:text-emerald-400", button: "bg-linear-to-r from-emerald-600 to-emerald-800" },
+  chamber: { label: "text-pink-700 dark:text-pink-400", button: "bg-linear-to-r from-pink-500 to-pink-800"},
   youtube: { label: "text-red-700 dark:text-red-400", button: "bg-linear-to-r from-red-600 to-red-800" },
 };
 
@@ -43,15 +45,20 @@ export default function VenueInfoCards() {
           const info = isYoutube ? null : VENUES[venue.key];
           const url = isYoutube ? venue.url : info?.booking;
           return (
-            <article key={venue.key} className="flex items-stretch rounded-xl border border-[var(--site-border)] bg-[var(--site-card)] p-3 shadow-sm lg:p-5 lg:rounded-2xl">
+            <article
+  key={venue.key}
+  className={`flex items-stretch rounded-xl border border-[var(--site-border)] bg-[var(--site-card)] p-3 shadow-sm lg:p-5 lg:rounded-2xl ${isYoutube ? "lg:col-span-2" : ""}`}
+>
               <div className="flex w-[23%] max-w-24 shrink-0 items-center justify-center border-r border-[var(--site-border)] pr-3 lg:w-[26%] lg:max-w-28 lg:pr-5">
                 <img
   src={venue.logo}
   alt={venue.label}
-  className={`w-full max-h-16 object-contain ${
+  className={`w-full max-h-17 object-contain ${
     venue.key === "meta"
-      ? "invert dark:invert-0 lg:scale-125"
-      : ""
+  ? "invert dark:invert-0 scale-[1.15] lg:scale-[1.4]"
+  : venue.key === "chamber"
+  ? "chamber-theme-logo scale-[1.35] lg:scale-[1.3]"
+  : ""
   }`}
 />
               </div>
